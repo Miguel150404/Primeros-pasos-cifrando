@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cifrador César y Atbash</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#1e1e2f;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+.container{
+    background:#2c2c3e;
+    padding:20px;
+    border-radius:10px;
+    width:600px;
+    margin:auto;
+}
+input, textarea, select, button{
+    width:100%;
+    padding:8px;
+    margin:8px 0;
+    border-radius:5px;
+    border:none;
+}
+button{
+    background:#4CAF50;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+button:hover{
+    background:#45a049;
+}
+.result{
+    background:#111;
+    padding:10px;
+    border-radius:5px;
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+<!-- 1. estructura general -->
+<div class="container">
+<h2>🔐 Cifrador César y Atbash (ASCII)</h2>
+
+<label>Texto:</label>
+<textarea id="texto" rows="3"></textarea>
+
+<label>Conjunto de caracteres:</label>
+<input type="text" id="alfabeto" value="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789">
+
+<label>Tipo de cifrado:</label>
+<select id="tipo">
+    <option value="cesar">César</option>
+    <option value="atbash">Atbash</option>
+</select>
+
+<label>Modo:</label>
+<select id="modo">
+    <option value="cifrar">Cifrar</option>
+    <option value="descifrar">Descifrar</option>
+</select>
+
+<label>Desplazamiento (solo César):</label>
+<input type="number" id="desplazamiento" value="3">
+
+<label>Módulo:</label>
+<input type="number" id="modulo">
+
+<button onclick="procesar()">Procesar</button>
+
+<div class="result">
+Resultado:
+<p id="resultado"></p>
+</div>
+
+</div>
+
+<script>
+// 2. Implementacion del cifrado cesar
+function cesar(texto, alfabeto, desplazamiento, modulo, modo){
+    let resultado = "";
+    let n = modulo || alfabeto.length;
+
+    for(let char of texto){
+        let index = alfabeto.indexOf(char);
+
+        if(index === -1){
+            resultado += char;
+        }else{
+            if(modo === "descifrar"){
+                desplazamiento = -desplazamiento;
+            }
+            let nuevoIndex = (index + desplazamiento) % n;
+            if(nuevoIndex < 0){
+                nuevoIndex += n;
+            }
+            resultado += alfabeto[nuevoIndex];
+        }
+    }
+    return resultado;
+}
+// 3. Implementacion del cifrado atbash
+function atbash(texto, alfabeto){
+    let resultado = "";
+    let n = alfabeto.length;
+
+    for(let char of texto){
+        let index = alfabeto.indexOf(char);
+
+        if(index === -1){
+            resultado += char;
+        }else{
+            let nuevoIndex = (n - 1) - index;
+            resultado += alfabeto[nuevoIndex];
+        }
+    }
+    return resultado;
+}
+// 4. Uso del codigo ASCII
+function procesar(){
+    let texto = document.getElementById("texto").value;
+    let alfabeto = document.getElementById("alfabeto").value;
+    let tipo = document.getElementById("tipo").value;
+    let modo = document.getElementById("modo").value;
+    let desplazamiento = parseInt(document.getElementById("desplazamiento").value);
+    let modulo = parseInt(document.getElementById("modulo").value);
+
+    let resultado = "";
+
+    if(tipo === "cesar"){
+        resultado = cesar(texto, alfabeto, desplazamiento, modulo, modo);
+    }else{
+        resultado = atbash(texto, alfabeto);
+    }
+
+    document.getElementById("resultado").innerText = resultado;
+}
+
+</script>
+
+</body>
+</html>
